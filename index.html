@@ -6,7 +6,9 @@
 <title>Ian Mburu — Computer Technology</title>
 <meta name="description" content="Ian Mburu — BSc Computer Technology, Multimedia University of Kenya. Building reliable systems, from blockchain infrastructure to frontline IT support. Open to ICT, data and AI-adjacent roles.">
 <meta name="author" content="Ian Mburu">
-<meta name="theme-color" content="#0a0e0f">
+<meta name="theme-color" content="#0a0e16">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%230a0e16%22/%3E%3Ctext%20x%3D%2250%22%20y%3D%2274%22%20font-family%3D%22monospace%22%20font-size%3D%2272%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%2314b8a6%22%3E%26gt%3B%3C/text%3E%3C/svg%3E">
+<link rel="canonical" href="https://fo401.github.io/">
 
 <!--
   Open Graph / Twitter Card.
@@ -44,7 +46,7 @@
   color-scheme:dark;
 
   /* Surfaces */
-  --bg:#0a0e0f;
+  --bg:#0a0e16;
   --card:#111a1c;
   --card-hover:#162124;
 
@@ -64,6 +66,8 @@
   /* Non-text only — never used for type */
   --line:rgba(20,184,166,0.16);
   --line-hi:rgba(20,184,166,0.34);
+  --wash:rgba(20,184,166,0.08);
+  --wash-hi:rgba(20,184,166,0.14);
   --rule:#1c2628;
 
   --mono:'JetBrains Mono','Fira Code','IBM Plex Mono',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;
@@ -121,7 +125,7 @@ img,svg{max-width:100%}
 header{
   position:sticky;top:0;z-index:600;
   height:var(--header-h);
-  background:rgba(10,14,15,0.97);
+  background:rgba(10,14,22,0.97);
   backdrop-filter:blur(20px);
   -webkit-backdrop-filter:blur(20px);
   border-bottom:1px solid var(--line);
@@ -151,6 +155,12 @@ nav a{
 }
 nav a:hover,nav a:focus-visible{color:var(--teal-bright)}
 
+/* Wraps the .nav-link anchors. At >=720px this is just a plain flex row
+   with the same gap as `nav` itself, so nesting it introduces no visual
+   change from the old flat markup. At <720px it becomes the dropdown
+   panel (see media query below). */
+.nav-links{display:flex;align-items:center;gap:clamp(0.75rem,1.5vw,1.6rem)}
+
 .btn-nav-cta{
   font-family:var(--mono);font-weight:600;
   font-size:0.66rem;letter-spacing:0.08em;
@@ -160,10 +170,56 @@ nav a:hover,nav a:focus-visible{color:var(--teal-bright)}
   transition:background var(--transition),border-color var(--transition),color var(--transition);
 }
 .btn-nav-cta:hover,.btn-nav-cta:focus-visible{
-  background:rgba(20,184,166,0.14);border-color:var(--teal-brighter);color:var(--teal-brighter);
+  background:var(--wash-hi);border-color:var(--teal-brighter);color:var(--teal-brighter);
 }
 
-@media(max-width:720px){ nav .nav-link{display:none} }
+/* Mobile menu toggle — hidden at desktop widths (see media query below),
+   styled to match .btn-nav-cta's sharp-corner outline-button language. */
+.nav-toggle-btn{
+  display:none;
+  appearance:none;-webkit-appearance:none;border-radius:0;
+  font-family:var(--mono);font-weight:600;
+  font-size:0.66rem;letter-spacing:0.08em;text-transform:uppercase;
+  color:var(--teal-bright);
+  background:transparent;
+  border:1px solid var(--line-hi);
+  padding:0.44rem 0.85rem;
+  cursor:pointer;
+  transition:background var(--transition),border-color var(--transition),color var(--transition);
+}
+.nav-toggle-btn:hover,.nav-toggle-btn:focus-visible{
+  background:var(--wash-hi);border-color:var(--teal-brighter);color:var(--teal-brighter);
+}
+
+@media(max-width:720px){
+  .nav-toggle-btn{display:inline-flex;align-items:center}
+
+  /* .nav-links becomes a full-width dropdown anchored under the sticky
+     header (header is position:sticky, so it is the containing block for
+     this absolutely-positioned panel). left/right:0 resolve against
+     header's padding BOX — its outer edge, flush with the viewport, not
+     the inset where the logo/nav content sits — so the panel itself runs
+     edge to edge; horizontal inset is added on the links below instead,
+     via var(--pad), to match the header's own content inset. */
+  .nav-links{
+    position:absolute;top:100%;left:0;right:0;
+    flex-direction:column;align-items:stretch;gap:0;
+    background:var(--bg);
+    border-bottom:1px solid var(--line-hi);
+    z-index:610;
+  }
+  /* `.nav-links{display:flex}` above (0,1,0) beats the UA `[hidden]{display:none}`
+     default on specificity, so this is needed to make the `hidden` attribute
+     (set/cleared by the toggle script) actually win while collapsed. */
+  .nav-links[hidden]{display:none}
+
+  nav .nav-link{
+    display:block;width:100%;
+    padding:0.9rem var(--pad);
+    border-bottom:1px solid var(--line);
+  }
+  nav .nav-link:last-child{border-bottom:none}
+}
 
 /* ════════════════════════════════
    HERO — compact by design.
@@ -177,6 +233,7 @@ nav a:hover,nav a:focus-visible{color:var(--teal-bright)}
   align-items:start;
   animation:fadeUp 0.5s ease both;
 }
+.hero-left{min-width:0}
 .hero-divider{
   align-self:stretch;
   background:linear-gradient(to bottom,transparent,var(--line),transparent);
@@ -315,7 +372,7 @@ h1 em{color:var(--teal);font-style:normal}
   font-family:var(--mono);font-weight:500;
   font-size:0.76rem;letter-spacing:0.01em;
   color:var(--body);
-  background:rgba(20,184,166,0.08);
+  background:var(--wash);
   border:1px solid var(--line);
   padding:0.24rem 0.6rem;
 }
@@ -333,11 +390,6 @@ h1 em{color:var(--teal);font-style:normal}
   transition:color var(--transition),border-color var(--transition);
 }
 .project-links a:hover,.project-links a:focus-visible{color:var(--teal-brighter);border-color:var(--teal-brighter)}
-.pending{
-  font-family:var(--mono);font-weight:600;
-  font-size:0.68rem;letter-spacing:0.06em;text-transform:uppercase;
-  color:var(--meta);
-}
 
 /* ════════════════════════════════
    SKILLS
@@ -379,7 +431,6 @@ h1 em{color:var(--teal);font-style:normal}
   background:var(--teal-bright);padding:0.14rem 0.4rem;
   vertical-align:2px;white-space:nowrap;
 }
-.skill-note{font-family:var(--sans);color:var(--meta);font-size:0.9rem;margin-top:0.85rem;line-height:1.45}
 
 /* ════════════════════════════════
    EXPERIENCE + EDUCATION
@@ -422,7 +473,7 @@ h1 em{color:var(--teal);font-style:normal}
   padding:clamp(1.9rem,4vw,2.8rem) 1.6rem;
   text-align:center;
 }
-.contact h2{
+.contact h3{
   font-family:var(--mono);font-weight:700;
   font-size:clamp(1.2rem,1rem + 0.9vw,1.6rem);
   color:var(--heading);margin-bottom:0.6rem;
@@ -436,7 +487,7 @@ h1 em{color:var(--teal);font-style:normal}
   border:1px solid var(--line-hi);color:var(--teal-bright);
   transition:background var(--transition),border-color var(--transition),color var(--transition);
 }
-.btn:hover,.btn:focus-visible{background:rgba(20,184,166,0.14);border-color:var(--teal-brighter);color:var(--teal-brighter)}
+.btn:hover,.btn:focus-visible{background:var(--wash-hi);border-color:var(--teal-brighter);color:var(--teal-brighter)}
 .btn-solid{background:var(--teal-bright);color:var(--on-teal);border-color:var(--teal-bright)}
 .btn-solid:hover,.btn-solid:focus-visible{background:var(--teal-brighter);border-color:var(--teal-brighter);color:var(--on-teal)}
 
@@ -519,12 +570,27 @@ footer a:hover,footer a:focus-visible{color:var(--teal-brighter)}
 <header>
   <a class="logo" href="#top">IAN MBURU<small>Computer Technology</small></a>
   <nav aria-label="Primary">
-    <a class="nav-link" href="#projects">Projects</a>
-    <a class="nav-link" href="#skills">Skills</a>
-    <a class="nav-link" href="#experience">Experience</a>
+    <button type="button" class="nav-toggle-btn" aria-expanded="true" aria-controls="nav-links">[ MENU ]</button>
+    <div class="nav-links" id="nav-links">
+      <a class="nav-link" href="#projects">Projects</a>
+      <a class="nav-link" href="#skills">Skills</a>
+      <a class="nav-link" href="#experience">Experience</a>
+      <a class="nav-link" href="#education">Education</a>
+    </div>
     <a class="btn-nav-cta" href="#contact">Contact</a>
   </nav>
 </header>
+<script>
+/* Collapse the mobile menu immediately (before first paint), so a
+   slow-loading page never flashes it open — see the wiring script at
+   the end of <body> for why the markup starts open by default. */
+(function(){
+  var menu=document.getElementById('nav-links');
+  var toggle=document.querySelector('.nav-toggle-btn');
+  if(menu) menu.hidden=true;
+  if(toggle) toggle.setAttribute('aria-expanded','false');
+})();
+</script>
 
 <main id="main">
 <div id="top"></div>
@@ -532,7 +598,7 @@ footer a:hover,footer a:focus-visible{color:var(--teal-brighter)}
 <!-- ═══════════ HERO ═══════════ -->
 <section class="wrap hero">
   <div class="hero-left">
-    <p class="eyebrow">Portfolio</p>
+    <p class="eyebrow"><span id="eyebrow-word">Portfolio</span></p>
     <h1>Building <em>reliable systems</em> — from blockchain infrastructure to frontline IT support.</h1>
     <p class="lede">BSc Computer Technology at Multimedia University of Kenya.</p>
     <p class="availability">Open to ICT, data, and AI-adjacent roles.</p>
@@ -572,9 +638,9 @@ footer a:hover,footer a:focus-visible{color:var(--teal-brighter)}
 </section>
 
 <!-- ═══════════ PROJECTS ═══════════ -->
-<div class="wrap">
-  <div class="section-head primary" id="projects">
-    <h2>Projects</h2><span class="rule" aria-hidden="true"></span>
+<section class="wrap" id="projects" aria-labelledby="projects-heading">
+  <div class="section-head primary">
+    <h2 id="projects-heading">Projects</h2><span class="rule" aria-hidden="true"></span>
   </div>
 
   <div class="projects">
@@ -613,12 +679,12 @@ footer a:hover,footer a:focus-visible{color:var(--teal-brighter)}
       </div>
     </article>
   </div>
-</div>
+</section>
 
 <!-- ═══════════ SKILLS ═══════════ -->
-<div class="wrap">
-  <div class="section-head" id="skills">
-    <h2>Skills</h2><span class="rule" aria-hidden="true"></span>
+<section class="wrap" id="skills" aria-labelledby="skills-heading">
+  <div class="section-head">
+    <h2 id="skills-heading">Skills</h2><span class="rule" aria-hidden="true"></span>
   </div>
 
   <div class="skills">
@@ -713,12 +779,12 @@ footer a:hover,footer a:focus-visible{color:var(--teal-brighter)}
       </ul>
     </div>
   </div>
-</div>
+</section>
 
 <!-- ═══════════ EXPERIENCE ═══════════ -->
-<div class="wrap">
-  <div class="section-head" id="experience">
-    <h2>Experience</h2><span class="rule" aria-hidden="true"></span>
+<section class="wrap" id="experience" aria-labelledby="experience-heading">
+  <div class="section-head">
+    <h2 id="experience-heading">Experience</h2><span class="rule" aria-hidden="true"></span>
   </div>
 
   <article class="entry">
@@ -735,12 +801,12 @@ footer a:hover,footer a:focus-visible{color:var(--teal-brighter)}
       <li>Provided frontline technical support to internal users, triaging and escalating faults to keep service counters operational during public hours.</li>
     </ul>
   </article>
-</div>
+</section>
 
 <!-- ═══════════ EDUCATION ═══════════ -->
-<div class="wrap">
-  <div class="section-head" id="education">
-    <h2>Education</h2><span class="rule" aria-hidden="true"></span>
+<section class="wrap" id="education" aria-labelledby="education-heading">
+  <div class="section-head">
+    <h2 id="education-heading">Education</h2><span class="rule" aria-hidden="true"></span>
   </div>
 
   <article class="entry">
@@ -751,16 +817,16 @@ footer a:hover,footer a:focus-visible{color:var(--teal-brighter)}
     <p class="org">Multimedia University of Kenya</p>
     <p>MMU CIT Club.</p>
   </article>
-</div>
+</section>
 
 <!-- ═══════════ CONTACT ═══════════ -->
-<div class="wrap">
-  <div class="section-head" id="contact">
-    <h2>Contact</h2><span class="rule" aria-hidden="true"></span>
+<section class="wrap" id="contact" aria-labelledby="contact-heading">
+  <div class="section-head">
+    <h2 id="contact-heading">Contact</h2><span class="rule" aria-hidden="true"></span>
   </div>
 
   <section class="contact">
-    <h2>Let's talk</h2>
+    <h3>Let's talk</h3>
     <p>Open to ICT, data, and AI-adjacent roles.</p>
     <div class="contact-links">
       <a class="btn btn-solid" href="mailto:kanyoroian@gmail.com">kanyoroian@gmail.com</a>
@@ -773,8 +839,87 @@ footer a:hover,footer a:focus-visible{color:var(--teal-brighter)}
   <footer>
     <span>Ian Mburu</span>
   </footer>
-</div>
+</section>
 
 </main>
+
+<!--
+  Mobile nav toggle wiring. Progressive enhancement, not a dependency: the
+  .nav-links panel starts visible in the markup (mirroring the >=720px
+  layout) and is only collapsed by the inline script right after </header>.
+  If JS is blocked entirely, all nav links stay reachable in an always-open
+  panel below the header — degraded, never lost.
+-->
+<script>
+(function(){
+  var toggle=document.querySelector('.nav-toggle-btn');
+  var menu=document.getElementById('nav-links');
+  if(!toggle||!menu) return;
+
+  function setOpen(open){
+    menu.hidden=!open;
+    toggle.setAttribute('aria-expanded',String(open));
+  }
+
+  toggle.addEventListener('click',function(){
+    setOpen(menu.hidden);
+  });
+  menu.addEventListener('click',function(e){
+    if(e.target.closest('a')) setOpen(false);
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&!menu.hidden){
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+})();
+</script>
+
+<!--
+  Eyebrow word rotation. Typewriter backspace/type through a short status
+  rotation, same motif as the cursor it sits next to. Respects
+  prefers-reduced-motion by leaving the first word static, untouched.
+-->
+<script>
+(function(){
+  var el=document.getElementById('eyebrow-word');
+  if(!el) return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  var words=['Portfolio','Building','Shipping','Available'];
+  var HOLD_MS=2400;
+  var CHAR_MS=35;
+  var idx=0;
+
+  function typeOut(text,cb){
+    var i=0;
+    (function step(){
+      el.textContent=text.slice(0,i);
+      if(i<=text.length){ i++; setTimeout(step,CHAR_MS); }
+      else cb();
+    })();
+  }
+  function eraseOut(text,cb){
+    var i=text.length;
+    (function step(){
+      el.textContent=text.slice(0,i);
+      if(i>=0){ i--; setTimeout(step,CHAR_MS); }
+      else cb();
+    })();
+  }
+  function cycle(){
+    typeOut(words[idx],function(){
+      setTimeout(function(){
+        eraseOut(words[idx],function(){
+          idx=(idx+1)%words.length;
+          cycle();
+        });
+      },HOLD_MS);
+    });
+  }
+  cycle();
+})();
+</script>
 </body>
 </html>
