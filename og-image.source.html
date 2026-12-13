@@ -4,58 +4,39 @@
 <meta charset="UTF-8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 
 :root{
-  --ink:#0d0a07;
-  --parchment:#ede3ce;
-  --body:#cdbc9d;
-  --meta:#a08e72;
-  --amber:#c8923a;
-  --gold:#d4a843;
-  --line:rgba(200,146,58,0.16);
-  --line-hi:rgba(200,146,58,0.34);
+  --bg:#0a0e16;
+  --heading:#e9eef0;
+  --body:#d7dee0;
+  --meta:#94a3a6;
+  --teal:#0d7a6e;
+  --teal-bright:#14b8a6;
+  --teal-brighter:#2dd4bf;
+  --line:rgba(20,184,166,0.16);
+  --line-hi:rgba(20,184,166,0.34);
+  --mono:'JetBrains Mono','Fira Code','IBM Plex Mono',ui-monospace,monospace;
+  --sans:'Inter','IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
 }
 
 html,body{width:1200px;height:630px}
 
 body{
-  background:var(--ink);
+  background:var(--bg);
   color:var(--body);
-  font-family:'Cormorant Garamond',Georgia,'Times New Roman',serif;
-  font-weight:500;
+  font-family:var(--sans);
   overflow:hidden;
   position:relative;
 }
 
-/* Grain — same fractal-noise plate as the site, held at the site's 0.22 */
-body::before{
-  content:'';position:absolute;inset:0;z-index:0;pointer-events:none;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
-  opacity:0.22;
-}
-
-/* Vignette + a low amber bloom behind the name, pulled to the far edges only */
-body::after{
-  content:'';position:absolute;inset:0;z-index:0;pointer-events:none;
-  background:
-    radial-gradient(ellipse 60% 70% at 22% 42%,rgba(200,146,58,0.07),transparent 70%),
-    radial-gradient(ellipse 120% 105% at 50% 45%,transparent 62%,rgba(6,4,2,0.55) 100%);
-}
-
-/* Hairline frame — the site's border language, inset like a plate mark */
+/* Hairline frame — same border language as the site, no texture, no grain */
 .frame{
   position:absolute;inset:28px;z-index:1;
   border:1px solid var(--line);
 }
-.frame::before,.frame::after{
-  content:'';position:absolute;background:var(--gold);opacity:0.45;
-}
-/* corner ticks, top-left and bottom-right */
-.frame::before{left:-1px;top:-1px;width:64px;height:1px}
-.frame::after{right:-1px;bottom:-1px;width:64px;height:1px}
 
 .plate{
   position:relative;z-index:2;
@@ -66,48 +47,49 @@ body::after{
 
 .eyebrow{
   margin-top:auto;
-  font-family:'Cinzel',serif;font-weight:600;
-  font-size:15px;letter-spacing:0.42em;color:var(--gold);
-  text-transform:uppercase;margin-bottom:26px;
-  display:flex;align-items:center;gap:18px;
+  font-family:var(--mono);font-weight:600;
+  font-size:16px;letter-spacing:0.3em;color:var(--teal-bright);
+  text-transform:uppercase;margin-bottom:28px;
+  display:flex;align-items:center;gap:12px;
 }
-.eyebrow::before{content:'';width:40px;height:1px;background:var(--gold);opacity:0.5;flex:none}
+.eyebrow::before{content:'$';color:var(--teal);font-weight:700}
 
 h1{
-  font-family:'IM Fell English',Georgia,serif;
-  font-weight:400;font-style:normal;
-  font-size:100px;line-height:1.04;
-  letter-spacing:-0.005em;
-  color:var(--parchment);
-  margin-bottom:26px;
+  font-family:var(--mono);
+  font-weight:700;font-style:normal;
+  font-size:92px;line-height:1.08;
+  letter-spacing:-0.01em;
+  color:var(--heading);
+  margin-bottom:28px;
 }
 
 .rule{
   width:200px;height:1px;
-  background:linear-gradient(to right,var(--gold),rgba(200,146,58,0.05));
-  opacity:0.7;
+  background:linear-gradient(to right,var(--teal-brighter),transparent);
   margin-bottom:34px;
 }
 
 .positioning{
-  font-size:38px;line-height:1.38;
+  font-family:var(--sans);
+  font-size:36px;line-height:1.42;
   color:var(--body);
-  max-width:37ch;
+  max-width:39ch;
   text-wrap:balance;
   margin-bottom:auto;
 }
-.positioning em{color:var(--gold);font-style:italic}
+.positioning em{color:var(--teal-brighter);font-style:normal}
 
 .foot{
   display:flex;align-items:baseline;gap:16px;
-  font-family:'Cinzel',serif;font-weight:400;
-  font-size:14px;letter-spacing:0.24em;
+  font-family:var(--mono);font-weight:500;
+  font-size:14px;letter-spacing:0.16em;
   text-transform:uppercase;color:var(--meta);
   padding-top:24px;
   border-top:1px solid var(--line);
 }
-.foot .dot{color:var(--amber);opacity:0.7}
-.foot .url{margin-left:auto;color:var(--amber);letter-spacing:0.2em}
+.foot .dot{color:var(--teal);opacity:0.8}
+.foot .url{margin-left:auto;color:var(--teal-bright);letter-spacing:0.08em;font-weight:600}
+.foot .url::before{content:'> ';color:var(--teal)}
 </style>
 </head>
 <body>
