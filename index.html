@@ -390,6 +390,11 @@ h1 em{color:var(--teal);font-style:normal}
   transition:color var(--transition),border-color var(--transition);
 }
 .project-links a:hover,.project-links a:focus-visible{color:var(--teal-brighter);border-color:var(--teal-brighter)}
+.pending{
+  font-family:var(--mono);font-weight:600;
+  font-size:0.68rem;letter-spacing:0.06em;text-transform:uppercase;
+  color:var(--meta);
+}
 
 /* ════════════════════════════════
    SKILLS
@@ -644,6 +649,26 @@ footer a:hover,footer a:focus-visible{color:var(--teal-brighter)}
   </div>
 
   <div class="projects">
+    <article class="project">
+      <h3>Ward Connect</h3>
+      <p>A PWA marketplace matching customers in Mikindani Ward, Kenya with plumbers, carpenters, electricians and general artisans — customers pay providers directly, so the app itself never touches money. OTP sign-in issues a 15-minute access token and a 30-day refresh cookie; job requests carry an idempotency key, and a fourth active request in the same trade is blocked unless the customer explicitly confirms it.</p>
+      <p>Calls and WhatsApp contact happen outside the app, so a tap on either triggers a follow-up prompt roughly three hours later asking whether the job got done — closing the loop without forcing everything through in-app messaging. Five reporting views expose weekly fan-out, double-booking and completion rates with no PII, kept separate from an admin-only provider-performance view. Playwright covers the full search → request → status → review flow end to end, with separate keyboard-only and axe-core passes finding zero serious or critical accessibility violations.</p>
+      <ul class="tech">
+        <li>Express 5</li>
+        <li>TypeScript</li>
+        <li>Prisma</li>
+        <li>MySQL 8</li>
+        <li>React 19</li>
+        <li>Vite</li>
+        <li>PWA</li>
+        <li>Zod</li>
+        <li>Playwright</li>
+      </ul>
+      <div class="project-links">
+        <span class="pending">Private repository</span>
+      </div>
+    </article>
+
     <article class="project">
       <h3>Decentralized Cold Chain Vaccine Monitoring and Alerting Blockchain System</h3>
       <p>A permissioned Hyperledger Fabric network spanning two organisations — the Ministry of Health and KEMSA — records every sensor reading to a shared ledger, so vaccine temperature history is jointly held and auditable rather than self-reported by whoever holds the stock.</p>
