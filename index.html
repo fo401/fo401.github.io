@@ -395,6 +395,7 @@ h1 em{color:var(--teal);font-style:normal}
   font-size:0.68rem;letter-spacing:0.06em;text-transform:uppercase;
   color:var(--meta);
 }
+.project-note{font-family:var(--sans);font-size:0.85rem;color:var(--meta)}
 
 /* ════════════════════════════════
    SKILLS
@@ -651,7 +652,7 @@ footer a:hover,footer a:focus-visible{color:var(--teal-brighter)}
   <div class="projects">
     <article class="project">
       <h3>Ward Connect</h3>
-      <p>A PWA marketplace matching customers in Mikindani Ward, Kenya with plumbers, carpenters, electricians and general artisans — customers pay providers directly, so the app itself never touches money. OTP sign-in issues a 15-minute access token and a 30-day refresh cookie; job requests carry an idempotency key, and a fourth active request in the same trade is blocked unless the customer explicitly confirms it.</p>
+      <p>A PWA marketplace matching customers in Mikindani Ward, Mombasa, Kenya with plumbers, carpenters, electricians and general artisans — customers pay providers directly, so the app itself never touches money. OTP sign-in issues a 15-minute access token and a 30-day refresh cookie; job requests carry an idempotency key, and a fourth active request in the same trade is blocked unless the customer explicitly confirms it.</p>
       <p>Calls and WhatsApp contact happen outside the app, so a tap on either triggers a follow-up prompt roughly three hours later asking whether the job got done — closing the loop without forcing everything through in-app messaging. Five reporting views expose weekly fan-out, double-booking and completion rates with no PII, kept separate from an admin-only provider-performance view. Playwright covers the full search → request → status → review flow end to end, with separate keyboard-only and axe-core passes finding zero serious or critical accessibility violations.</p>
       <ul class="tech">
         <li>Express 5</li>
@@ -665,7 +666,30 @@ footer a:hover,footer a:focus-visible{color:var(--teal-brighter)}
         <li>Playwright</li>
       </ul>
       <div class="project-links">
+        <a href="https://ward-connect-demo.onrender.com/" target="_blank" rel="noopener">View live</a>
         <span class="pending">Private repository</span>
+        <span class="project-note">First load ~1 min — free-tier cold start</span>
+      </div>
+    </article>
+
+    <article class="project">
+      <h3>Bisbisi Repairs</h3>
+      <p>A phone and laptop parts shop plus a repair price-approval flow, built as a single Cloudflare Worker and Durable Object holding both the app and its SQLite database — a query is a local call, and because the object runs one thread, two customers can never both buy the last screen: stock leaves the shelf only when payment actually settles, inside the same transaction.</p>
+      <p>Search tolerates typos without ever "correcting" a model number — a Levenshtein pass only touches alphabetic words of four-plus letters, so "sumsang a05 skrini" finds the Galaxy A05 screen and never drifts to an A15. M-Pesa callbacks are idempotent against Safaricom's at-least-once delivery, and a laptop repair freezes its quoted price at assessment, requiring customer approval before a part leaves stock. It's a public demo end to end: staff logins are published, customer details are masked to initials and partial phone numbers, and the whole shop resets nightly.</p>
+      <ul class="tech">
+        <li>Cloudflare Workers</li>
+        <li>Durable Objects</li>
+        <li>Hono</li>
+        <li>SQLite</li>
+        <li>React 19</li>
+        <li>Vite</li>
+        <li>Zod</li>
+        <li>M-Pesa (Daraja)</li>
+        <li>Africa's Talking SMS API</li>
+      </ul>
+      <div class="project-links">
+        <a href="https://bisbisi-repairs.fofo-labs.workers.dev" target="_blank" rel="noopener">View live</a>
+        <a href="https://github.com/fo401/bisbisi-repairs" target="_blank" rel="noopener">Repository</a>
       </div>
     </article>
 
