@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ian Mburu — Curriculum Vitae</title>
+<style>
+  @page { size: A4; margin: 15mm 16mm; }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 9.6pt;
+    line-height: 1.38;
+    color: #141414;
+    background: #ffffff;
+  }
+  .name {
+    font-size: 21pt;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #0a4d48;
+    margin: 0 0 2pt 0;
+  }
+  .title-line {
+    font-size: 10.2pt;
+    font-weight: 600;
+    color: #2a2a2a;
+    margin: 0 0 4pt 0;
+  }
+  .contact-line {
+    font-size: 9pt;
+    color: #333333;
+    margin: 0 0 10pt 0;
+  }
+  .contact-line a { color: #0a4d48; text-decoration: none; }
+  h2 {
+    font-size: 10.3pt;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #0a4d48;
+    border-bottom: 1pt solid #0a4d48;
+    margin: 11pt 0 5pt 0;
+    padding-bottom: 1.5pt;
+  }
+  h2:first-of-type { margin-top: 0; }
+  p { margin: 0 0 5pt 0; }
+  .profile p { margin: 0; }
+
+  .skills-list { margin: 0; padding: 0; }
+  .skills-list .row { margin: 0 0 3pt 0; }
+  .skills-list .cat { font-weight: 700; }
+
+  .project { margin: 0 0 7pt 0; }
+  .project:last-child { margin-bottom: 0; }
+  .entry-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8pt;
+  }
+  .entry-top h3 {
+    font-size: 9.8pt;
+    font-weight: 700;
+    margin: 0;
+    color: #141414;
+  }
+  .meta {
+    font-size: 8.4pt;
+    color: #555555;
+    white-space: nowrap;
+  }
+  ul.bullets {
+    margin: 2pt 0 3pt 0;
+    padding-left: 11pt;
+  }
+  ul.bullets li { margin: 0 0 1.5pt 0; }
+  .stack {
+    font-size: 8.4pt;
+    color: #444444;
+    font-style: italic;
+  }
+
+  .exp-org, .edu-org {
+    font-size: 9pt;
+    color: #333333;
+    font-weight: 600;
+    margin: 0 0 2pt 0;
+  }
+
+  .coursework { font-size: 9pt; }
+  .small-note { font-size: 8.6pt; color: #444; margin-top: 2pt; }
+
+  .page-break { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<div class="name">IAN MBURU</div>
+<div class="title-line">BSc Computer Technology | Software Engineering &middot; Networks &amp; Infrastructure &middot; Distributed Systems</div>
+<div class="contact-line">Nairobi, Kenya &middot; kanyoroian@gmail.com &middot; linkedin.com/in/ian-mburu-19a388240 &middot; github.com/fo401 &middot; <a href="https://fo401.github.io">fo401.github.io</a></div>
+
+<h2>Profile</h2>
+<div class="profile">
+<p>Computer Technology graduate working across both ends of a systems stack: frontline IT and network support in a high-traffic public service environment, and full-stack distributed software for connectivity- and infrastructure-constrained settings. Built and shipped five systems — a two-organisation permissioned blockchain platform verified at 87/87 backend tests passing on a live Fabric network, two live-demo service marketplaces, and an edge-deployed repair and inventory platform — spanning Hyperledger Fabric, Cloudflare Workers, and Node/React stacks. Open to roles in software engineering, IT support, systems and network administration, data, and AI-adjacent engineering.</p>
+</div>
+
+<h2>Technical Skills</h2>
+<div class="skills-list">
+  <p class="row"><span class="cat">Networking &amp; infrastructure:</span> LAN/WAN troubleshooting, network administration, structured diagnostics, virtual desktop infrastructure (VDI), operating system deployment, endpoint and printer administration, hardware maintenance</p>
+  <p class="row"><span class="cat">Development:</span> Node.js 20, Express, TypeScript, JavaScript (ES6+), React 18/19, Vite, HTML, CSS, Tailwind CSS, Prisma, Zod, REST API design</p>
+  <p class="row"><span class="cat">AI &amp; LLM engineering:</span> AI-assisted development (code generation, debugging, review), prompt engineering, LLM API integration</p>
+  <p class="row"><span class="cat">Data &amp; storage:</span> MySQL 8, CouchDB, SQLite, schema design, migrations and seeding, data integrity, backup and recovery</p>
+  <p class="row"><span class="cat">Distributed systems:</span> Hyperledger Fabric v2.5 (RAFT ordering, chaincode, fabric-ca), Cloudflare Workers, Durable Objects, MQTT (Mosquitto), Socket.io, event-driven architecture, IoT telemetry</p>
+  <p class="row"><span class="cat">Security:</span> JWT (RS256) authentication, role-based access control, bcrypt password hashing, input validation, rate limiting, parameterised SQL, OWASP ZAP scanning, information security awareness</p>
+  <p class="row"><span class="cat">Testing &amp; QA:</span> Jest, Supertest, Playwright, JMeter load testing, user acceptance testing, data-integrity and tamper testing</p>
+  <p class="row"><span class="cat">DevOps &amp; tooling:</span> Docker, Docker Compose, Git, GitHub, GitHub Pages, Linux / WSL2, npm</p>
+  <p class="row"><span class="cat">Practice:</span> Technical documentation, incident triage and escalation, reporting, recurring security auditing</p>
+</div>
+
+<h2>Projects</h2>
+
+<div class="project">
+  <div class="entry-top"><h3>Ward Connect — PWA Service Marketplace</h3><span class="meta">Private repo &middot; Live demo</span></div>
+  <ul class="bullets">
+    <li>OTP-based marketplace matching customers with artisans (plumbers, electricians, carpenters) in Mikindani Ward, Mombasa; providers are paid directly, so the app never handles money.</li>
+    <li>Enforced per-trade active-request caps and idempotent job submissions; automated a 3-hour follow-up after off-app contact to track completion.</li>
+    <li>Five PII-free reporting views; full search-to-review flow covered end to end by Playwright, with zero serious or critical accessibility violations (axe-core).</li>
+  </ul>
+  <div class="stack">Express 5, TypeScript, Prisma, MySQL 8, React 19, Vite, PWA, Zod, Playwright</div>
+</div>
+
+<div class="project">
+  <div class="entry-top"><h3>Bisbisi Repairs — Repair Shop &amp; Parts Storefront</h3><span class="meta">Public repo &middot; Live demo</span></div>
+  <ul class="bullets">
+    <li>Single Cloudflare Worker and Durable Object serving the app and its SQLite database; stock is decremented only once payment settles, inside the same transaction.</li>
+    <li>Typo-tolerant search (Levenshtein, alphabetic words of 4+ letters only) finds misspelled products without corrupting model numbers; M-Pesa callbacks are idempotent.</li>
+    <li>Laptop repairs quote-locked pending customer approval; public demo with masked customer data and a nightly reset.</li>
+  </ul>
+  <div class="stack">Cloudflare Workers, Durable Objects, Hono, SQLite, React 19, Vite, Zod, M-Pesa (Daraja), Africa's Talking SMS API</div>
+</div>
+
+<div class="project">
+  <div class="entry-top"><h3>Dama Mobile Spares — Inventory &amp; Checkout Rebuild</h3><span class="meta">Private repo &middot; Live demo</span></div>
+  <ul class="bullets">
+    <li>Rebuilt checkout and inventory for a live Kenyan parts retailer, replacing a no-online-payment flow, inaccurate stock labels, and ~12s search that missed basic queries.</li>
+    <li>Added M-Pesa STK push at checkout, ~5ms typo-tolerant search, and branch-scoped stock across nine branches with a full movement audit trail.</li>
+    <li>Row-locked stock transactions and request-ID idempotency prevent double-selling and duplicate orders; SMS fires on payment, ready-for-pickup, and dispatch.</li>
+  </ul>
+  <div class="stack">Express, MySQL, React 18, Vite, Zod, JWT, M-Pesa (Daraja), Africa's Talking SMS API, Docker</div>
+</div>
+
+<div class="project">
+  <div class="entry-top"><h3>Decentralized Cold Chain Vaccine Monitoring and Alerting System</h3><span class="meta">Public repo &middot; Final-year project</span></div>
+  <ul class="bullets">
+    <li>Permissioned two-organisation Hyperledger Fabric network (Ministry of Health and KEMSA) records every sensor reading to a jointly auditable shared ledger.</li>
+    <li>Asymmetric escalation by design: heat breaches climb four tiers on WHO time windows, freeze breaches broadcast to every role at once, since potency loss from freezing is irreversible within the hour.</li>
+    <li>Immutable six-step quarantine chain of custody; five role-scoped real-time dashboards; PII held off-chain in line with the Kenya Data Protection Act 2019.</li>
+    <li>Verified against a live Fabric network: 13 chaincode functions and three escalation modes proven end to end, 87/87 backend tests passing (Jest + Supertest).</li>
+  </ul>
+  <div class="stack">Hyperledger Fabric v2.5 (RAFT, CouchDB), Node.js, Express, React, Socket.io, MySQL, MQTT, Africa's Talking SMS API</div>
+</div>
+
+<div class="project">
+  <div class="entry-top"><h3>Vellum Archive / The Athenaeum</h3><span class="meta">Public repo &middot; Live demo &middot; Personal project</span></div>
+  <ul class="bullets">
+    <li>Single hand-authored HTML file with no framework, build step, or third-party runtime dependency; maintained to a zero-defect standard through recurring security and quality audits.</li>
+  </ul>
+  <div class="stack">HTML, CSS, JavaScript</div>
+</div>
+
+<h2 style="margin-top:9pt;">Experience</h2>
+<div class="entry-top"><h3>IT Support Intern — Huduma Centre, Mombasa</h3><span class="meta">Jun – Sep 2024</span></div>
+<div class="exp-org">ICT Division, State Department for Public Service</div>
+<ul class="bullets">
+  <li>Diagnosed and resolved network faults at both LAN and WAN level, maintaining connectivity across a high-traffic public service centre.</li>
+  <li>Administered virtual desktop infrastructure (VDI) supporting day-to-day staff operations.</li>
+  <li>Installed, configured, and maintained operating systems, applications, and software across staff workstations.</li>
+  <li>Repaired and installed local and networked printers, and maintained data equipment and computer hardware.</li>
+  <li>Provided frontline technical support to internal users, triaging and escalating faults to keep service counters operational during public hours.</li>
+</ul>
+
+<h2>Education</h2>
+<div class="entry-top"><h3>BSc Computer Technology</h3><span class="meta">2022 – 2026</span></div>
+<div class="edu-org">Multimedia University of Kenya</div>
+<p class="coursework">Relevant coursework: Computer Networks &middot; Data Communication and Telecommunications &middot; Data Structures and Algorithms &middot; Database Systems &middot; Operating Systems &middot; Computer Architecture and Organisation &middot; Digital Electronics &middot; Microprocessor Systems &middot; Embedded Systems &middot; Distributed Systems &middot; Information Security and Cryptography &middot; Software Engineering &middot; Object-Oriented Programming &middot; Web Application Development &middot; Research Methods</p>
+<p class="small-note">Member, MMU Computing and Information Technology (CIT) Club.</p>
+
+<h2>Certifications</h2>
+<p class="row">Cisco Certified Network Associate (CCNA) — in progress &middot; ISOC Network Professional — in progress</p>
+
+<h2>Languages</h2>
+<p class="row">English — fluent (professional working proficiency) &middot; Kiswahili — fluent (native)</p>
+
+</body>
+</html>
