@@ -694,6 +694,27 @@ footer a:hover,footer a:focus-visible{color:var(--teal-brighter)}
     </article>
 
     <article class="project">
+      <h3>Dama Mobile Spares</h3>
+      <p>A working prototype rebuilding the checkout and inventory layer of a live Kenyan phone and laptop parts retailer, after an audit found no way to pay online, every product marked "In Stock" with no branch data, and search that took around 12 seconds and still missed "sumsang a05" entirely. Replaces that with M-Pesa STK push at checkout, typo-tolerant search in around 5ms that still resolves "skrini" to the right LCD screen, and branch-scoped stock across nine branches with a full movement audit trail.</p>
+      <p>Stock is taken only when payment settles, inside a row-locked transaction, so two branches can never sell the last unit twice; a resent checkout — the client sends its own request ID — returns the original order rather than creating a duplicate, and M-Pesa callbacks are idempotent against Safaricom's at-least-once delivery. SMS fires on payment, ready-for-pickup and dispatch, and a staff dashboard scopes every order and stock change to the signed-in branch.</p>
+      <ul class="tech">
+        <li>Express</li>
+        <li>MySQL</li>
+        <li>React 18</li>
+        <li>Vite</li>
+        <li>Zod</li>
+        <li>JWT</li>
+        <li>M-Pesa (Daraja)</li>
+        <li>Africa's Talking SMS API</li>
+        <li>Docker</li>
+      </ul>
+      <div class="project-links">
+        <a href="https://dama-demo-production.up.railway.app" target="_blank" rel="noopener">View live</a>
+        <span class="pending">Private repository</span>
+      </div>
+    </article>
+
+    <article class="project">
       <h3>Decentralized Cold Chain Vaccine Monitoring and Alerting Blockchain System</h3>
       <p>A permissioned Hyperledger Fabric network spanning two organisations — the Ministry of Health and KEMSA — records every sensor reading to a shared ledger, so vaccine temperature history is jointly held and auditable rather than self-reported by whoever holds the stock.</p>
       <p>Heat and freeze breaches are handled differently by design: readings above +8&nbsp;°C escalate sequentially through four tiers on WHO time windows, while readings below −0.5&nbsp;°C broadcast to every role at once, because potency loss from freezing is irreversible within the hour. Readings buffered offline and replayed past the damage window route straight to mandatory quarantine.</p>
